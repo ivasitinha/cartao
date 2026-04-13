@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Receita de Bolo 3D</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #815efd; /* Fundo chocolate escuro */
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            perspective: 2000px;
+            overflow: hidden;
+        }
+
+        /* Círculo central - Base da receita */
+        .circulo-fundo {
+            position: relative;
+            width: 500px;
+            height: 500px;
+            background: #ffed85; /* Cor de canela/caramelo */
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: inset 0 0 50px rgba(146, 96, 3, 0.5), 0 10px 30px rgba(0,0,0,0.3);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        /* Container que segura as folhas */
+        .container-pilha {
+            position: relative;
+            width: 210px;
+            height: 297px;
+            transform-style: preserve-3d;
+            /* Inclinado inicialmente */
+            transform: rotateX(50deg) rotateZ(-20deg);
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .folha-a4 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #fffdf5; /* Cor de papel manteiga */
+            border-radius: 4px;
+            padding: 25px 15px;
+            box-sizing: border-box;
+            transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.4);
+            border: 1px solid #e0e0e0;
+            backface-visibility: hidden;
+        }
+
+        /* Empilhamento inicial (Z-index e profundidade) */
+        .c1 { z-index: 3; transform: translateZ(0px); }
+        .c2 { z-index: 2; transform: translateZ(-20px); }
+        .c3 { z-index: 1; transform: translateZ(-40px); }
+
+        /* Texto escondido */
+        .conteudo-texto {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s ease;
+        }
+
+        /* ANIMAÇÃO AO PASSAR O MOUSE (OU CLICAR NO MOBILE) */
+        .circulo-fundo:hover .container-pilha, 
+        .circulo-fundo:active .container-pilha {
+            transform: rotateX(0deg) rotateZ(0deg) scale(1.1);
+        }
+
+        /* Revelação das folhas laterais */
+        .circulo-fundo:hover .c1 { transform: translateX(-230px) rotate(-5deg); }
+        .circulo-fundo:hover .c2 { transform: translateZ(50px); }
+        .circulo-fundo:hover .c3 { transform: translateX(230px) rotate(5deg); }
+
+        /* Mostrar o texto quando aberto */
+        .circulo-fundo:hover .conteudo-texto {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.3s;
+        }
+
+        /* Estilo do conteúdo da receita */
+        h2 { font-size: 18px; color: #5d4037; border-bottom: 2px solid #d2691e; padding-bottom: 5px; margin-top: 0; text-align: center; }
+        p { font-size: 13px; color: #333; line-height: 1.5; margin: 10px 0; }
+        ul { padding-left: 15px; font-size: 12px; color: #444; }
+        .footer { font-style: italic; font-size: 11px; color: #888; text-align: center; margin-top: 20px; }
+
+    </style>
+</head>
+<body>
+
+    <div class="circulo-fundo">
+        <div class="container-pilha">
+            
+            <div class="folha-a4 c1">
+                <div class="conteudo-texto">
+                    <h2>🥣 Ingredientes</h2>
+                    <ul>
+                        <li>3 ovos grandes</li>
+                        <li>2 xícaras de açúcar</li>
+                        <li>1 xícara de óleo</li>
+                        <li>1 xícara de chocolate em pó</li>
+                        <li>2 xícaras de farinha</li>
+                        <li>1 xícara de água fervente</li>
+                        <li>1 colher de fermento</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="folha-a4 c2">
+                <div class="conteudo-texto">
+                    <h2>👨‍🍳 Preparo</h2>
+                    <p>1. Bata os ovos com o açúcar e o óleo até ficar homogêneo.</p>
+                    <p>2. Adicione a farinha e o chocolate intercalando com a água quente.</p>
+                    <p>3. Misture o fermento delicadamente com uma espátula.</p>
+                    <p>4. Asse a 180°C por 40 minutos.</p>
+                </div>
+            </div>
+
+            <div class="folha-a4 c3">
+                <div class="conteudo-texto">
+                    <h2>🍫 Cobertura</h2>
+                    <p>Misture uma lata de leite condensado, 3 colheres de cacau e 1 colher de manteiga.</p>
+                    <p>Leve ao fogo até desgrudar do fundo da panela e despeje sobre o bolo ainda quente.</p>
+                    <div class="footer">🍰 Bom apetite!</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
